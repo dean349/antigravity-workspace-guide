@@ -54,7 +54,7 @@ export default function Home() {
         <aside className="sidebar">
           <div className="sidebar-logo">
             <h2><div className="logo-mark">⚡</div>Workspace Setup</h2>
-            <span>Antigravity User Guide &middot; v2.0</span>
+            <span>Antigravity User Guide · v2.0</span>
           </div>
           <nav>
             <div className="nav-section">Overview</div>
@@ -99,9 +99,13 @@ export default function Home() {
             <h2>What It Does</h2>
             <p>Previously, every Antigravity session loaded all 94+ skills blindly. The workspace setup system loads only what your project actually needs.</p>
             <div style={{display:'grid',gridTemplateColumns:'repeat(3,1fr)',gap:'12px',marginTop:'20px'}}>
-              {[['128270','Auto-Detects','Checks for .gemini/workspace.json on every session start'],['129695','Runs Wizard','5-screen setup selects library skills on top of 32 always-on'],['9889','Materialises','Copies selected skills into active pool. Restart to apply.']].map(([e,t,d])=>(
+              {[
+                {e:'🔍', t:'Auto-Detects', d:'Checks for .gemini/workspace.json on every session start'},
+                {e:'🎯', t:'Runs Wizard', d:'5-screen setup selects library skills on top of 32 always-on'},
+                {e:'⚡', t:'Materialises', d:'Copies selected skills into active pool. Restart to apply.'},
+              ].map(({e,t,d})=>(
                 <div key={t} style={{background:'var(--surface)',border:'1px solid var(--border)',borderRadius:'var(--r)',padding:'20px'}}>
-                  <div style={{fontSize:'24px',marginBottom:'10px'}}>{String.fromCodePoint(parseInt(e,16))}</div>
+                  <div style={{fontSize:'24px',marginBottom:'10px'}}>{e}</div>
                   <div style={{fontSize:'13px',fontWeight:600,marginBottom:'6px',color:'var(--text)'}}>{t}</div>
                   <div style={{fontSize:'12px',color:'var(--text2)'}}>{d}</div>
                 </div>
@@ -133,14 +137,14 @@ export default function Home() {
           <section id="wizard">
             <div className="section-label">The Wizard</div>
             <h2>5-Screen Setup Flow</h2>
-            <p>The wizard intercepts your first message and guides you through 5 screens. The 32 always-on skills load regardless &mdash; the wizard only selects <em>additional</em> library skills.</p>
+            <p>The wizard intercepts your first message and guides you through 5 screens. The 32 always-on skills load regardless — the wizard only selects <em>additional</em> library skills.</p>
             <div className="wizard-steps">
               {[
                 {n:1,t:'Project Identity',d:'Project name, type (8 options), and a one-line description.',sub:'Project type drives pre-checks. Description drives keyword-matching on Screen 3.'},
                 {n:2,t:'Category Selection',d:'Multi-select from library categories. Software Dev, Writing & Research, and core Frontend are now always-on.'},
                 {n:3,t:'Skill Drill-Down',d:'For each selected category, one multi-select screen. Pre-ticked based on description keywords.'},
                 {n:4,t:'MCP Servers',d:'12 available MCP servers. Pre-checked by project type. No re-authentication required.'},
-                {n:5,t:'Confirm & Apply',d:'Review: 32 always-on + N selected = total. Writes workspace.json → skills.lock.json → runs materialisation → restart.',sub:''},
+                {n:5,t:'Confirm & Apply',d:'Review: 32 always-on + N selected = total. Writes workspace.json → skills.lock.json → runs materialisation → restart.'},
               ].map(s=>(
                 <div className="step" key={s.n}>
                   <div className="step-num">{s.n}</div>
@@ -159,7 +163,7 @@ export default function Home() {
           <section id="banner">
             <div className="section-label">Return Sessions</div>
             <h2>Configured Workspace Banner</h2>
-            <p>On every return session, one banner line prints &mdash; then the skill stays silent.</p>
+            <p>On every return session, one banner line prints — then the skill stays silent.</p>
             <div className="banner-demo">🎯 Loaded 37 skills (5 selected + 32 always-on). Run /skills-plan to review.</div>
             <div className="callout" style={{marginTop:'16px'}}><span className="callout-icon">💡</span><span>Type <strong>/skills-sync</strong> at any time to re-run the wizard.</span></div>
           </section>
@@ -167,7 +171,7 @@ export default function Home() {
           <hr className="divider" />
 
           <section id="safeguard">
-            <div className="section-label">Safety &mdash; v2.0</div>
+            <div className="section-label">Safety — v2.0</div>
             <h2>⚖️ Legal Jurisdiction Safeguard</h2>
             <p>Loading a skill written for the wrong jurisdiction into a legal workspace could cause incorrect legal references. This safeguard is mandatory and cannot be bypassed.</p>
             <div className="safeguard-box">
@@ -233,8 +237,8 @@ export default function Home() {
           <hr className="divider" />
 
           <section id="always-on">
-            <div className="section-label">Core Skills &mdash; v2.0</div>
-            <h2>Always-On Skills <span style={{fontSize:'16px',color:'var(--text3)',fontWeight:400}}>&mdash; 32 total</span></h2>
+            <div className="section-label">Core Skills — v2.0</div>
+            <h2>Always-On Skills <span style={{fontSize:'16px',color:'var(--text3)',fontWeight:400}}>— 32 total</span></h2>
             <p>These 32 skills load in every workspace regardless of your selection.</p>
             <div className="layer-grid">
               <div className="layer-card infra">
@@ -256,7 +260,7 @@ export default function Home() {
 
           <section id="selectable">
             <div className="section-label">Skills Available to Select</div>
-            <h2>Selectable Library Skills <span style={{fontSize:'16px',color:'var(--text3)',fontWeight:400}}>&mdash; 72 total</span></h2>
+            <h2>Selectable Library Skills <span style={{fontSize:'16px',color:'var(--text3)',fontWeight:400}}>— 72 total</span></h2>
             <p>These skills load <em>in addition to</em> your 32 always-on skills.</p>
             <div className="callout" style={{marginBottom:'16px'}}><span className="callout-icon">ℹ️</span><span><strong>72 skills across 9 categories.</strong> Colour indicates the library pool.</span></div>
             <div className="acc-controls">
@@ -272,7 +276,7 @@ export default function Home() {
                       <span className="acc-title">{acc.title}</span>
                       <div className="acc-meta">
                         <span className="acc-pool">{acc.pool}</span>
-                        <span className="acc-count">&middot; {acc.count} skill{acc.count!==1?'s':''}</span>
+                        <span className="acc-count">· {acc.count} skill{acc.count!==1?'s':''}</span>
                       </div>
                     </div>
                     <span className="acc-chevron" style={{transform:openAcc[acc.id]?'rotate(180deg)':''}}>▼</span>
@@ -293,15 +297,15 @@ export default function Home() {
             <h2>Context Savings</h2>
             <p>Every skill loaded costs tokens on every message. The workspace system ensures only relevant skills consume context.</p>
             <div className="savings-wrap">
-              <div className="savings-row"><span className="savings-label">Before &mdash; all skills, every session</span><span>94+ skills</span></div>
+              <div className="savings-row"><span className="savings-label">Before — all skills, every session</span><span>94+ skills</span></div>
               <div className="bar-track"><div className="bar-fill bar-before" style={{width:barAnim?'100%':'0'}}></div></div>
-              <div className="savings-row"><span className="savings-label">After &mdash; minimum load (32 always-on only)</span><span>32 skills</span></div>
+              <div className="savings-row"><span className="savings-label">After — minimum load (32 always-on only)</span><span>32 skills</span></div>
               <div className="bar-track"><div className="bar-fill bar-after" style={{width:barAnim?'34%':'0',transitionDelay:barAnim?'0.3s':'0s'}}></div></div>
               <div style={{fontSize:'12px',color:'var(--text3)',marginTop:'8px'}}>Example: 32 always-on + 5 selected = 37 total skills loaded.</div>
               <div className="savings-nums">
                 <div>
                   <div style={{fontSize:'13px',color:'var(--text2)'}}>Minimum context reduction</div>
-                  <div style={{fontSize:'13px',color:'var(--text3)',marginTop:'4px'}}>32 always-on &mdash; down from 94+ unfiltered</div>
+                  <div style={{fontSize:'13px',color:'var(--text3)',marginTop:'4px'}}>32 always-on — down from 94+ unfiltered</div>
                 </div>
                 <div style={{textAlign:'right'}}>
                   <div className="savings-big">66%<span> min</span></div>
@@ -333,21 +337,21 @@ export default function Home() {
             <div className="section-label">Quick Reference</div>
             <h2>Cheat Sheet</h2>
             <div className="code-block" style={{color:'#a5b4fc',whiteSpace:'pre-wrap'}}>
-{`── FIRST SESSION IN A NEW WORKSPACE ──────────────────────
+{`── FIRST SESSION IN A NEW WORKSPACE ──────────────────────────
 1. Open workspace in Antigravity IDE or Agent Manager
 2. Send any message → wizard auto-launches
 3. Complete 5 screens (~60 seconds)
 4. Restart Antigravity
 5. Banner: "🎯 Loaded X skills (N selected + 32 always-on)"
 
-── MANAGE SKILLS AT ANY TIME ───────────────────────────
-/skills-plan          → See what’s loaded vs available
+── MANAGE SKILLS AT ANY TIME ──────────────────────────────────
+/skills-plan          → See what's loaded vs available
 /skills-sync          → Re-run the full wizard
 /skill add <name>     → Add one skill from library
 /skill remove <name>  → Remove one skill
 /skills-dashboard     → Open visual UI
 
-── CONTEXT SAVINGS ──────────────────────────────────────
+── CONTEXT SAVINGS ────────────────────────────────────────────
 Before: 94+ skills loaded on every message
 After:  32+ always-on minimum
 Min:    66% context reduction guaranteed`}
@@ -358,8 +362,8 @@ Min:    66% context reduction guaranteed`}
       </div>
 
       <footer>
-        <span>Antigravity Workspace Setup Guide &middot; v2.0 &middot; June 2026</span>
-        <span>Built with Antigravity &middot; IDE + Agent Manager v2.1.4</span>
+        <span>Antigravity Workspace Setup Guide · v2.0 · June 2026</span>
+        <span>Built with Antigravity · IDE + Agent Manager v2.1.4</span>
       </footer>
     </>
   )
