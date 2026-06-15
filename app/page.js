@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react'
 
 const INFRA = ['using-superpowers','workspace-setup','accidental-data-loss-prevention','no-popup','memory-cleanup','api-fallback-handler','claude-opus-48','opus-implement','intelligent-router','handoff','verification-before-completion','skill-creator','skill-repair','context-engineering']
 const PROCESS = ['writing-plans','executing-plans','systematic-debugging','test-driven-development','dispatching-parallel-agents','using-git-worktrees','finishing-a-development-branch','receiving-code-review','requesting-code-review','managing-python-dependencies']
-const DOMAIN = ['brainstorming','doc-coauthoring','writing-skills','drmax','frontend-design','ui-ux-pro-max','site-architecture','pdf']
+const DOMAIN = ['brainstorming','doc-coauthoring','writing-skills','drmax','frontend-design','ui-ux-pro-max','site-architecture','pdf','vibe-coding']
 
 const ACCORDIONS = [
   {id:'ma',cls:'pool-act',pool:'Active',title:'Marketing & Ads',count:4,note:'Core marketing skills — pre-checked for Marketing/Growth projects.',badges:['cold-email','marketing-psychology','paid-ads','seo-competitor-pages']},
@@ -68,7 +68,7 @@ export default function Home() {
             <div className="nav-section">Reference</div>
             <a href="#commands">Slash Commands</a>
             <a href="#library">Skill Library</a>
-            <a href="#always-on">Always-On Skills <span className="nav-badge">32</span></a>
+            <a href="#always-on">Always-On Skills <span className="nav-badge">33</span></a>
             <a href="#selectable">Selectable Skills <span className="nav-badge">72</span></a>
             <a href="#savings">Context Savings</a>
             <a href="#files">File Locations</a>
@@ -85,8 +85,8 @@ export default function Home() {
             <h1>Antigravity Workspace Setup Guide</h1>
             <p>The intelligent skill selection system. <strong style={{color:'var(--text)'}}>32 always-on skills</strong> across three layers, auto-configured per workspace.</p>
             <div className="stat-bar">
-              <div className="stat-item"><div className="stat-num">104</div><div className="stat-lbl">Total Skills</div></div>
-              <div className="stat-item"><div className="stat-num pink">32</div><div className="stat-lbl">Always-On Core</div></div>
+              <div className="stat-item"><div className="stat-num">105</div><div className="stat-lbl">Total Skills</div></div>
+              <div className="stat-item"><div className="stat-num pink">33</div><div className="stat-lbl">Always-On Core</div></div>
               <div className="stat-item"><div className="stat-num">72</div><div className="stat-lbl">In Library</div></div>
               <div className="stat-item"><div className="stat-num green">66%+</div><div className="stat-lbl">Context Reduction</div></div>
             </div>
@@ -164,7 +164,7 @@ export default function Home() {
             <div className="section-label">Return Sessions</div>
             <h2>Configured Workspace Banner</h2>
             <p>On every return session, one banner line prints — then the skill stays silent.</p>
-            <div className="banner-demo">🎯 Loaded 37 skills (5 selected + 32 always-on). Run /skills-plan to review.</div>
+            <div className="banner-demo">🎯 Loaded 38 skills (5 selected + 33 always-on). Run /skills-plan to review.</div>
             <div className="callout" style={{marginTop:'16px'}}><span className="callout-icon">💡</span><span>Type <strong>/skills-sync</strong> at any time to re-run the wizard.</span></div>
           </section>
 
@@ -238,8 +238,8 @@ export default function Home() {
 
           <section id="always-on">
             <div className="section-label">Core Skills — v2.0</div>
-            <h2>Always-On Skills <span style={{fontSize:'16px',color:'var(--text3)',fontWeight:400}}>— 32 total</span></h2>
-            <p>These 32 skills load in every workspace regardless of your selection.</p>
+            <h2>Always-On Skills <span style={{fontSize:'16px',color:'var(--text3)',fontWeight:400}}>— 33 total</span></h2>
+            <p>These 33 skills load in every workspace regardless of your selection.</p>
             <div className="layer-grid">
               <div className="layer-card infra">
                 <div className="layer-header"><div className="layer-dot"></div><div><div className="layer-title">Infrastructure</div><div className="layer-count">14 skills</div></div></div>
@@ -250,7 +250,7 @@ export default function Home() {
                 <div className="layer-badges">{PROCESS.map(b=><span key={b} className="lbadge">{b}</span>)}</div>
               </div>
               <div className="layer-card domain">
-                <div className="layer-header"><div className="layer-dot"></div><div><div className="layer-title">Universal Domain</div><div className="layer-count">8 skills</div></div></div>
+                <div className="layer-header"><div className="layer-dot"></div><div><div className="layer-title">Universal Domain</div><div className="layer-count">9 skills</div></div></div>
                 <div className="layer-badges">{DOMAIN.map(b=><span key={b} className="lbadge">{b}</span>)}</div>
               </div>
             </div>
@@ -261,7 +261,7 @@ export default function Home() {
           <section id="selectable">
             <div className="section-label">Skills Available to Select</div>
             <h2>Selectable Library Skills <span style={{fontSize:'16px',color:'var(--text3)',fontWeight:400}}>— 72 total</span></h2>
-            <p>These skills load <em>in addition to</em> your 32 always-on skills.</p>
+            <p>These skills load <em>in addition to</em> your 33 always-on skills.</p>
             <div className="callout" style={{marginBottom:'16px'}}><span className="callout-icon">ℹ️</span><span><strong>72 skills across 9 categories.</strong> Colour indicates the library pool.</span></div>
             <div className="acc-controls">
               <button className="acc-btn" onClick={expandAll}>Expand All</button>
@@ -299,17 +299,17 @@ export default function Home() {
             <div className="savings-wrap">
               <div className="savings-row"><span className="savings-label">Before — all skills, every session</span><span>94+ skills</span></div>
               <div className="bar-track"><div className="bar-fill bar-before" style={{width:barAnim?'100%':'0'}}></div></div>
-              <div className="savings-row"><span className="savings-label">After — minimum load (32 always-on only)</span><span>32 skills</span></div>
-              <div className="bar-track"><div className="bar-fill bar-after" style={{width:barAnim?'34%':'0',transitionDelay:barAnim?'0.3s':'0s'}}></div></div>
-              <div style={{fontSize:'12px',color:'var(--text3)',marginTop:'8px'}}>Example: 32 always-on + 5 selected = 37 total skills loaded.</div>
+              <div className="savings-row"><span className="savings-label">After — minimum load (33 always-on only)</span><span>33 skills</span></div>
+              <div className="bar-track"><div className="bar-fill bar-after" style={{width:barAnim?'35%':'0',transitionDelay:barAnim?'0.3s':'0s'}}></div></div>
+              <div style={{fontSize:'12px',color:'var(--text3)',marginTop:'8px'}}>Example: 33 always-on + 5 selected = 38 total skills loaded.</div>
               <div className="savings-nums">
                 <div>
                   <div style={{fontSize:'13px',color:'var(--text2)'}}>Minimum context reduction</div>
-                  <div style={{fontSize:'13px',color:'var(--text3)',marginTop:'4px'}}>32 always-on — down from 94+ unfiltered</div>
+                  <div style={{fontSize:'13px',color:'var(--text3)',marginTop:'4px'}}>33 always-on — down from 94+ unfiltered</div>
                 </div>
                 <div style={{textAlign:'right'}}>
                   <div className="savings-big">66%<span> min</span></div>
-                  <div style={{fontSize:'13px',color:'var(--text3)'}}>62 skills excluded at minimum load</div>
+                  <div style={{fontSize:'13px',color:'var(--text3)'}}>61 skills excluded at minimum load</div>
                 </div>
               </div>
             </div>
@@ -337,7 +337,7 @@ export default function Home() {
             <div className="section-label">Quick Reference</div>
             <h2>Cheat Sheet</h2>
             <div className="code-block" style={{color:'#a5b4fc',whiteSpace:'pre-wrap'}}>
-{`── FIRST SESSION IN A NEW WORKSPACE ──────────────────────────
+{`── FIRST SESSION IN A NEW WORKSPACE ──────────────────────────────
 1. Open workspace in Antigravity IDE or Agent Manager
 2. Send any message → wizard auto-launches
 3. Complete 5 screens (~60 seconds)
@@ -351,9 +351,9 @@ export default function Home() {
 /skill remove <name>  → Remove one skill
 /skills-dashboard     → Open visual UI
 
-── CONTEXT SAVINGS ────────────────────────────────────────────
+── CONTEXT SAVINGS ──────────────────────────────────────────────
 Before: 94+ skills loaded on every message
-After:  32+ always-on minimum
+After:  33+ always-on minimum
 Min:    66% context reduction guaranteed`}
             </div>
           </section>
